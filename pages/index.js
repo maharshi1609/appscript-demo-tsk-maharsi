@@ -20,10 +20,23 @@ export default function ProductListingPage({ products }) {
   const [selectedSort, setSelectedSort] = useState(sortOptions[0]);
   const [isSortOpen, setIsSortOpen] = useState(false);
   const sortDropdownRef = useRef(null);
+  const justToggledRef = useRef(false);
 
   // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event) => {
+      // Ignore clicks immediately after toggling
+      if (justToggledRef.current) {
+        return;
+      }
+      
+      // Don't close if clicking on the toggle button or its children
+      const target = event.target;
+      const toggleButton = target.closest(`.${styles.sortDropdownToggle}`);
+      if (toggleButton) {
+        return;
+      }
+      
       if (
         sortDropdownRef.current &&
         !sortDropdownRef.current.contains(event.target)
@@ -33,16 +46,20 @@ export default function ProductListingPage({ products }) {
     };
 
     if (isSortOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-      document.addEventListener('touchstart', handleClickOutside);
-    } else {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
+      // Use click event in bubble phase so it fires after the toggle button's onClick
+      // The justToggledRef flag will prevent closing when clicking the toggle button
+      document.addEventListener('click', handleClickOutside);
+      document.addEventListener('touchend', handleClickOutside);
+      
+      return () => {
+        document.removeEventListener('click', handleClickOutside);
+        document.removeEventListener('touchend', handleClickOutside);
+      };
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
-      document.removeEventListener('touchstart', handleClickOutside);
+      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener('touchend', handleClickOutside);
     };
   }, [isSortOpen]);
 
@@ -121,7 +138,24 @@ export default function ProductListingPage({ products }) {
                   onClick={() => setShowFilter(prev => !prev)}
                   aria-label={showFilter ? 'Hide filters' : 'Show filters'}
                 >
-                  <span className={styles.filterToggleIcon}>{showFilter ? '‹' : '›'}</span>
+                  <span className={styles.filterToggleIcon}>
+                    <svg 
+                      width="16" 
+                      height="16" 
+                      viewBox="0 0 16 16" 
+                      fill="none" 
+                      xmlns="http://www.w3.org/2000/svg"
+                      style={{ transform: showFilter ? 'rotate(0deg)' : 'rotate(180deg)' }}
+                    >
+                      <path 
+                        d="M9.99986 2.72125L5.65319 7.06792C5.13986 7.58125 5.13986 8.42125 5.65319 8.93458L9.99986 13.2812" 
+                        stroke="#292D32" 
+                        strokeMiterlimit="10" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                   <span>{showFilter ? 'HIDE FILTER' : 'SHOW FILTER'}</span>
                 </button>
               </div>
@@ -145,7 +179,12 @@ export default function ProductListingPage({ products }) {
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
+                      justToggledRef.current = true;
                       setIsSortOpen((prev) => !prev);
+                      // Reset flag after a short delay to allow outside click handler to check it
+                      setTimeout(() => {
+                        justToggledRef.current = false;
+                      }, 50);
                     }}
                     aria-haspopup="listbox"
                     aria-expanded={isSortOpen}
@@ -217,7 +256,24 @@ export default function ProductListingPage({ products }) {
                   onClick={() => setShowFilter(prev => !prev)}
                   aria-label={showFilter ? 'Hide filters' : 'Show filters'}
                 >
-                  <span className={styles.filterToggleIcon}>{showFilter ? '‹' : '›'}</span>
+                  <span className={styles.filterToggleIcon}>
+                    <svg 
+                      width="16" 
+                      height="16" 
+                      viewBox="0 0 16 16" 
+                      fill="none" 
+                      xmlns="http://www.w3.org/2000/svg"
+                      style={{ transform: showFilter ? 'rotate(0deg)' : 'rotate(180deg)' }}
+                    >
+                      <path 
+                        d="M9.99986 2.72125L5.65319 7.06792C5.13986 7.58125 5.13986 8.42125 5.65319 8.93458L9.99986 13.2812" 
+                        stroke="#292D32" 
+                        strokeMiterlimit="10" 
+                        strokeLinecap="round" 
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
                   <span>{showFilter ? 'HIDE FILTER' : 'SHOW FILTER'}</span>
                 </button>
               </div>
@@ -229,7 +285,16 @@ export default function ProductListingPage({ products }) {
                   <button
                     type="button"
                     className={styles.sortDropdownToggle}
-                    onClick={() => setIsSortOpen((prev) => !prev)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      justToggledRef.current = true;
+                      setIsSortOpen((prev) => !prev);
+                      // Reset flag after a short delay to allow outside click handler to check it
+                      setTimeout(() => {
+                        justToggledRef.current = false;
+                      }, 50);
+                    }}
                     aria-haspopup="listbox"
                     aria-expanded={isSortOpen}
                   >

@@ -19,6 +19,38 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
     babyKids: false
   });
 
+  const [occasionSelections, setOccasionSelections] = useState({
+    all: true,
+    casual: false,
+    formal: false
+  });
+
+  const [workSelections, setWorkSelections] = useState({
+    all: true
+  });
+
+  const [fabricSelections, setFabricSelections] = useState({
+    cotton: false,
+    polyester: false,
+    wool: false
+  });
+
+  const [segmentSelections, setSegmentSelections] = useState({
+    all: true
+  });
+
+  const [suitableForSelections, setSuitableForSelections] = useState({
+    all: true
+  });
+
+  const [rawMaterialsSelections, setRawMaterialsSelections] = useState({
+    all: true
+  });
+
+  const [patternSelections, setPatternSelections] = useState({
+    all: true
+  });
+
   const toggleSection = (section) => {
     setExpandedSections(prev => ({
       ...prev,
@@ -33,14 +65,111 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
     }));
   };
 
-  const handleUnselectAll = (e) => {
+  const handleOccasionChange = (option) => {
+    if (option === 'all') {
+      setOccasionSelections({ all: true, casual: false, formal: false });
+    } else {
+      setOccasionSelections(prev => ({
+        all: false,
+        ...prev,
+        [option]: !prev[option]
+      }));
+    }
+  };
+
+  const handleWorkChange = (option) => {
+    setWorkSelections(prev => ({
+      ...prev,
+      [option]: !prev[option]
+    }));
+  };
+
+  const handleFabricChange = (option) => {
+    setFabricSelections(prev => ({
+      ...prev,
+      [option]: !prev[option]
+    }));
+  };
+
+  const handleSegmentChange = (option) => {
+    if (option === 'all') {
+      setSegmentSelections({ all: true });
+    } else {
+      setSegmentSelections(prev => ({
+        all: false,
+        ...prev,
+        [option]: !prev[option]
+      }));
+    }
+  };
+
+  const handleSuitableForChange = (option) => {
+    if (option === 'all') {
+      setSuitableForSelections({ all: true });
+    } else {
+      setSuitableForSelections(prev => ({
+        all: false,
+        ...prev,
+        [option]: !prev[option]
+      }));
+    }
+  };
+
+  const handleRawMaterialsChange = (option) => {
+    if (option === 'all') {
+      setRawMaterialsSelections({ all: true });
+    } else {
+      setRawMaterialsSelections(prev => ({
+        all: false,
+        ...prev,
+        [option]: !prev[option]
+      }));
+    }
+  };
+
+  const handlePatternChange = (option) => {
+    if (option === 'all') {
+      setPatternSelections({ all: true });
+    } else {
+      setPatternSelections(prev => ({
+        all: false,
+        ...prev,
+        [option]: !prev[option]
+      }));
+    }
+  };
+
+  const handleUnselectAll = (e, section) => {
     e.preventDefault();
     e.stopPropagation();
-    setIdealForSelections({
-      men: false,
-      women: false,
-      babyKids: false
-    });
+    switch(section) {
+      case 'idealFor':
+        setIdealForSelections({ men: false, women: false, babyKids: false });
+        break;
+      case 'occasion':
+        setOccasionSelections({ all: true, casual: false, formal: false });
+        break;
+      case 'work':
+        setWorkSelections({ all: true });
+        break;
+      case 'fabric':
+        setFabricSelections({ cotton: false, polyester: false, wool: false });
+        break;
+      case 'segment':
+        setSegmentSelections({ all: true });
+        break;
+      case 'suitableFor':
+        setSuitableForSelections({ all: true });
+        break;
+      case 'rawMaterials':
+        setRawMaterialsSelections({ all: true });
+        break;
+      case 'pattern':
+        setPatternSelections({ all: true });
+        break;
+      default:
+        break;
+    }
   };
 
   return (
@@ -90,7 +219,7 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
           <div className={styles.idealForOptions}>
             <button 
               className={styles.unselectAll}
-              onClick={handleUnselectAll}
+              onClick={(e) => handleUnselectAll(e, 'idealFor')}
             >
               Unselect all
             </button>
@@ -147,19 +276,39 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
           </div>
         </button>
         {expandedSections.occasion && (
-          <div className={styles.filterOptions}>
-            <label className={styles.filterRadio}>
-              <input type="radio" name="occasion" defaultChecked />
-              <span>All</span>
-            </label>
-            <label className={styles.filterRadio}>
-              <input type="radio" name="occasion" />
-              <span>CASUAL</span>
-            </label>
-            <label className={styles.filterRadio}>
-              <input type="radio" name="occasion" />
-              <span>FORMAL</span>
-            </label>
+          <div className={styles.idealForOptions}>
+            <button 
+              className={styles.unselectAll}
+              onClick={(e) => handleUnselectAll(e, 'occasion')}
+            >
+              Unselect all
+            </button>
+            <div className={styles.filterOptions}>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={occasionSelections.all}
+                  onChange={() => handleOccasionChange('all')}
+                />
+                <span>All</span>
+              </label>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={occasionSelections.casual}
+                  onChange={() => handleOccasionChange('casual')}
+                />
+                <span>Casual</span>
+              </label>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={occasionSelections.formal}
+                  onChange={() => handleOccasionChange('formal')}
+                />
+                <span>Formal</span>
+              </label>
+            </div>
           </div>
         )}
       </div>
@@ -187,11 +336,23 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
           </div>
         </button>
         {expandedSections.work && (
-          <div className={styles.filterOptions}>
-            <label className={styles.filterRadio}>
-              <input type="radio" name="work" defaultChecked />
-              <span>All</span>
-            </label>
+          <div className={styles.idealForOptions}>
+            <button 
+              className={styles.unselectAll}
+              onClick={(e) => handleUnselectAll(e, 'work')}
+            >
+              Unselect all
+            </button>
+            <div className={styles.filterOptions}>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={workSelections.all}
+                  onChange={() => handleWorkChange('all')}
+                />
+                <span>All</span>
+              </label>
+            </div>
           </div>
         )}
       </div>
@@ -219,19 +380,39 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
           </div>
         </button>
         {expandedSections.fabric && (
-          <div className={styles.filterOptions}>
-            <label className={styles.filterCheckbox}>
-              <input type="checkbox" />
-              <span>Cotton</span>
-            </label>
-            <label className={styles.filterCheckbox}>
-              <input type="checkbox" />
-              <span>Polyester</span>
-            </label>
-            <label className={styles.filterCheckbox}>
-              <input type="checkbox" />
-              <span>Wool</span>
-            </label>
+          <div className={styles.idealForOptions}>
+            <button 
+              className={styles.unselectAll}
+              onClick={(e) => handleUnselectAll(e, 'fabric')}
+            >
+              Unselect all
+            </button>
+            <div className={styles.filterOptions}>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={fabricSelections.cotton}
+                  onChange={() => handleFabricChange('cotton')}
+                />
+                <span>Cotton</span>
+              </label>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={fabricSelections.polyester}
+                  onChange={() => handleFabricChange('polyester')}
+                />
+                <span>Polyester</span>
+              </label>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={fabricSelections.wool}
+                  onChange={() => handleFabricChange('wool')}
+                />
+                <span>Wool</span>
+              </label>
+            </div>
           </div>
         )}
       </div>
@@ -259,11 +440,23 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
           </div>
         </button>
         {expandedSections.segment && (
-          <div className={styles.filterOptions}>
-            <label className={styles.filterRadio}>
-              <input type="radio" name="segment" defaultChecked />
-              <span>All</span>
-            </label>
+          <div className={styles.idealForOptions}>
+            <button 
+              className={styles.unselectAll}
+              onClick={(e) => handleUnselectAll(e, 'segment')}
+            >
+              Unselect all
+            </button>
+            <div className={styles.filterOptions}>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={segmentSelections.all}
+                  onChange={() => handleSegmentChange('all')}
+                />
+                <span>All</span>
+              </label>
+            </div>
           </div>
         )}
       </div>
@@ -291,11 +484,23 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
           </div>
         </button>
         {expandedSections.suitableFor && (
-          <div className={styles.filterOptions}>
-            <label className={styles.filterRadio}>
-              <input type="radio" name="suitableFor" defaultChecked />
-              <span>All</span>
-            </label>
+          <div className={styles.idealForOptions}>
+            <button 
+              className={styles.unselectAll}
+              onClick={(e) => handleUnselectAll(e, 'suitableFor')}
+            >
+              Unselect all
+            </button>
+            <div className={styles.filterOptions}>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={suitableForSelections.all}
+                  onChange={() => handleSuitableForChange('all')}
+                />
+                <span>All</span>
+              </label>
+            </div>
           </div>
         )}
       </div>
@@ -323,11 +528,23 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
           </div>
         </button>
         {expandedSections.rawMaterials && (
-          <div className={styles.filterOptions}>
-            <label className={styles.filterRadio}>
-              <input type="radio" name="rawMaterials" defaultChecked />
-              <span>All</span>
-            </label>
+          <div className={styles.idealForOptions}>
+            <button 
+              className={styles.unselectAll}
+              onClick={(e) => handleUnselectAll(e, 'rawMaterials')}
+            >
+              Unselect all
+            </button>
+            <div className={styles.filterOptions}>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={rawMaterialsSelections.all}
+                  onChange={() => handleRawMaterialsChange('all')}
+                />
+                <span>All</span>
+              </label>
+            </div>
           </div>
         )}
       </div>
@@ -355,11 +572,23 @@ export default function FilterSidebar({ mobileOpen = false, onClose }) {
           </div>
         </button>
         {expandedSections.pattern && (
-          <div className={styles.filterOptions}>
-            <label className={styles.filterRadio}>
-              <input type="radio" name="pattern" defaultChecked />
-              <span>All</span>
-            </label>
+          <div className={styles.idealForOptions}>
+            <button 
+              className={styles.unselectAll}
+              onClick={(e) => handleUnselectAll(e, 'pattern')}
+            >
+              Unselect all
+            </button>
+            <div className={styles.filterOptions}>
+              <label className={styles.filterCheckbox}>
+                <input 
+                  type="checkbox" 
+                  checked={patternSelections.all}
+                  onChange={() => handlePatternChange('all')}
+                />
+                <span>All</span>
+              </label>
+            </div>
           </div>
         )}
       </div>
