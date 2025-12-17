@@ -340,6 +340,13 @@
   }
 }
 
+/* 768px screen only */
+@media (min-width: 768px) and (max-width: 768px) {
+  .logoSection {
+    padding-left: 154px;
+  }
+}
+
 /* Mobile (max-width: 480px) */
 @media (max-width: 480px) {
   .mainHeader {
@@ -468,6 +475,7 @@
     height: 100%;
     margin: 0;
     padding: 0;
+    padding-left: 30px;
     min-width: 0;
   }
   
@@ -568,7 +576,11 @@
   .logo {
     font-size: 18px;
   }
-  
+
+  .logoSection {
+    padding-left: 30px;
+  }
+
   .utilityIcons {
     gap: 12px;
   }
