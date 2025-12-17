@@ -1,0 +1,1388 @@
+/* Main Footer */
+.footer {
+  width: 100%;
+  background: #000000;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 79px 64px 25px 128px;
+  box-sizing: border-box;
+}
+
+/* Top Section */
+.topSection {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+/* Newsletter Section */
+.newsletterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.newsletterHeading {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.newsletterDescription {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.subscribeForm {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  max-width: 568px;
+  margin-top:27px
+}
+
+.emailInput {
+  flex: 1;
+  min-width: 384px;
+  height: 47px;
+  padding: 14px 24px;
+  background: #FFFFFF;
+  border: none;
+  border-radius: 0;
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  color: #000000;
+  vertical-align: middle;
+}
+
+.emailInput::placeholder {
+  color: #BFC8CD;
+}
+
+.emailInput:focus {
+  outline: 2px solid #0066FF;
+  outline-offset: 2px;
+}
+
+.subscribeButton {
+  width: 184px;
+  height: 48px;
+  border: 1.14px solid #FFFFFF;
+  border-radius: 5px;
+  background: #000000;
+  opacity: 0.3;
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  flex-shrink: 0;
+}
+
+.subscribeButton:hover {
+  opacity: 1;
+}
+
+/* Contact & Currency Section */
+.contactCurrencySection {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.contactSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionHeading {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin: 0;
+  vertical-align: middle;
+}
+
+.contactLink {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.contactLink:hover {
+  opacity: 0.7;
+}
+
+/* Desktop/Web Screen - Column layout */
+@media (min-width: 481px) {
+  .contactInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .contactSeparator {
+    display: none;
+  }
+}
+
+.currencySection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.currencySelector {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 72px;
+  height: 24px;
+}
+
+.flagIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.currencyBullet {
+  width: 6px;
+  height: 6px;
+  background: #FFFFFF;
+  transform: rotate(45deg);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.currencyText {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 1px;
+  vertical-align: middle;
+  color: #FFFFFF;
+}
+
+.currencyNote {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+/* Divider */
+.divider {
+  width: 100%;
+  height: 0;
+  border: 1px solid #FFFFFF;
+  margin-bottom: 56px;
+}
+
+/* Bottom Section */
+.bottomSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 80px;
+  /* margin-bottom: 40px; */
+}
+
+/* Brand Column */
+.brandColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.brandName {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 24.71px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.brandLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footerLink {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.footerLink:hover {
+  opacity: 0.7;
+}
+
+/* Quick Links Column */
+.quickLinksColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.quickLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Follow & Payment Column */
+.followPaymentColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.followSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.socialIcons {
+  display: flex;
+  gap: 12px;
+  width: 76px;
+  height: 32px;
+}
+
+.socialIcon {
+  width: 32px;
+  height: 32px;
+  /* border: 1px solid #FFFFFF; */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.socialIcon:hover {
+  opacity: 0.7;
+}
+
+.socialIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.paymentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.paymentHeading {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #FFFFFF;
+  margin: 0;
+  text-transform: none;
+}
+
+.acceptsText {
+  text-transform: uppercase;
+}
+
+.paymentMethods {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.paymentIcon {
+  width: 56px;
+  height: 35px;
+  padding: 0;
+  /* border: 1px solid #FFF2F5; */
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.paymentIcon img {
+  width: 56px;
+  height: 35px;
+  object-fit: contain;
+}
+
+.paymentLabel {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 400;
+  font-size: 11px;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+/* Copyright */
+.copyright {
+  text-align: center;
+  padding-top: 37px;
+}
+
+.copyright p {
+  font-family: 'Simplon Norm', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+/* Mobile Toggle - Hidden on Desktop */
+.mobileToggle {
+  display: none;
+}
+
+/* Desktop: Hide mobile wrapper, show desktop icons */
+.socialIconsWrapper {
+  display: none;
+}
+
+/* Responsive Styles */
+@media (max-width: 1440px) {
+  .container {
+    padding: 79px 64px 25px 64px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .container {
+    padding: 60px 40px 25px 40px;
+  }
+
+  .topSection {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .subscribeForm {
+    max-width: 100%;
+  }
+
+  .emailInput {
+    min-width: 300px;
+  }
+
+  .bottomSection {
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .followPaymentColumn {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tablet (768px) - Optimized footer layout */
+@media (min-width: 481px) and (max-width: 768px) {
+  .container {
+    padding: 60px 32px 32px 32px;
+    max-width: 100%;
+  }
+
+  /* Top Section - Two column layout for tablet */
+  .topSection {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0;
+    margin-bottom: 40px;
+    width: 100%;
+  }
+
+  /* Newsletter Section - Left Column */
+  .newsletterSection {
+    flex: 0 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 48%;
+    flex-basis: 48%;
+  }
+
+  .newsletterHeading {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  .newsletterDescription {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  .subscribeForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 0;
+  }
+
+  .emailInput {
+    width: 100%;
+    min-width: 100%;
+    height: 47px;
+    padding: 14px 24px;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 0;
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 100%;
+    color: #000000;
+    box-sizing: border-box;
+  }
+
+  .emailInput::placeholder {
+    color: #BFC8CD;
+  }
+
+  .subscribeButton {
+    width: 100%;
+    height: 48px;
+    border: 1.14px solid #FFFFFF;
+    border-radius: 5px;
+    background: #000000;
+    opacity: 0.3;
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    line-height: 100%;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .subscribeButton:hover {
+    opacity: 1;
+  }
+
+  /* Contact & Currency Section - Right Column */
+  .contactCurrencySection {
+    flex: 0 1 auto;
+    min-width: 240px;
+    max-width: 48%;
+    flex-basis: 48%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .contactSection {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .sectionHeading {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  .contactInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .contactSeparator {
+    display: none;
+  }
+
+  .contactLink {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .contactLink:hover {
+    opacity: 0.7;
+  }
+
+  .currencySection {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .currencySelector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 72px;
+    height: 24px;
+  }
+
+  .flagIcon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .currencyBullet {
+    width: 6px;
+    height: 6px;
+    background: #FFFFFF;
+    transform: rotate(45deg);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .currencyText {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 1px;
+    color: #FFFFFF;
+  }
+
+  .currencyNote {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 140%;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  /* Divider */
+  .divider {
+    margin-bottom: 40px;
+  }
+
+  /* Bottom Section - Two column layout */
+  .bottomSection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 0;
+  }
+
+  /* Brand Column */
+  .brandColumn {
+    gap: 16px;
+  }
+
+  .brandName {
+    font-size: 20px;
+  }
+
+  .brandLinks {
+    gap: 14px;
+  }
+
+  .footerLink {
+    font-size: 16px;
+  }
+
+  /* Quick Links Column */
+  .quickLinksColumn {
+    gap: 16px;
+  }
+
+  .quickLinks {
+    gap: 14px;
+  }
+
+  /* Follow & Payment Column - Full width on second row */
+  .followPaymentColumn {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 0;
+  }
+
+  .followSection {
+    gap: 20px;
+  }
+
+  .socialIcons {
+    gap: 12px;
+    width: auto;
+  }
+
+  .socialIcon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .socialIcon img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .paymentSection {
+    gap: 16px;
+  }
+
+  .paymentHeading {
+    font-size: 16px;
+  }
+
+  .paymentMethods {
+    gap: 8px;
+  }
+
+  .paymentIcon {
+    width: 50px;
+    height: 32px;
+  }
+
+  .paymentIcon img {
+    width: 50px;
+    height: 32px;
+  }
+
+  /* Copyright */
+  .copyright {
+    padding-top: 32px;
+  }
+
+  .copyright p {
+    font-size: 13px;
+  }
+
+  /* Hide mobile toggles on tablet */
+  .mobileToggle {
+    display: none;
+  }
+
+  .socialIconsWrapper {
+    display: none;
+  }
+
+  /* Show desktop headings */
+  .brandColumn > .brandName:first-of-type {
+    display: block;
+  }
+
+  .quickLinksColumn > .sectionHeading:first-of-type {
+    display: block;
+  }
+
+  .followSection > .sectionHeading:first-of-type {
+    display: block;
+  }
+
+  /* Show desktop social icons */
+  .followSection > .socialIcons:first-of-type {
+    display: flex;
+  }
+}
+
+/* 375px reference design - base mobile styles */
+@media (max-width: 480px) {
+  .container {
+    padding: 24px 16px;
+  }
+
+  /* Show mobile toggle on mobile */
+  .mobileToggle {
+    display: flex;
+  }
+
+  .socialIconsWrapper {
+    display: none;
+  }
+
+  /* Top Section Mobile */
+  .topSection {
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+
+  /* Newsletter Section Mobile */
+  .newsletterSection {
+    gap: 8px;
+  }
+
+  .newsletterHeading {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin: 0;
+    vertical-align: middle;
+  }
+
+  .newsletterDescription {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  .subscribeForm {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    margin-top: 0;
+    max-width: 100%;
+    flex-wrap: nowrap;
+    margin-top: 8px;
+  }
+
+  .emailInput {
+    width: 226px;
+    height: 47px;
+    padding: 14px 24px;
+    background: #FFFFFF;
+    border: none;
+    border-radius: 0;
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #000000;
+    vertical-align: middle;
+    min-width: 226px;
+    max-width: 226px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+  }
+
+  .emailInput::placeholder {
+    color: #BFC8CD;
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+  }
+
+  .subscribeButton {
+    width: 109px;
+    height: 48px;
+    border: 1.14px solid #FFFFFF;
+    border-radius: 5px;
+    background: #000000;
+    opacity: 0.3;
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    vertical-align: middle;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    white-space: nowrap;
+  }
+
+  /* Contact Section Mobile */
+  .contactCurrencySection {
+    gap: 0;
+  }
+
+  .contactSection {
+    gap: 0;
+    border-top: 1px solid #E5E5E5;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .sectionHeading {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    margin: 0 0 16px 0;
+    vertical-align: middle;
+  }
+
+  /* Remove margin-bottom from QUICK LINKS and FOLLOW US headings on mobile */
+  .quickLinksColumn .mobileToggle .sectionHeading,
+  .followSection .mobileToggle .sectionHeading {
+    margin-bottom: 0;
+  }
+
+  .contactInfo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .contactLink {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+
+  .contactSeparator {
+    width: 6px;
+    height: 6px;
+    background: #FFFFFF;
+    transform: rotate(45deg);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* Currency Section Mobile */
+  .currencySection {
+    gap: 0px;
+    border-top: 1px solid #E5E5E5;
+    padding-top: 24px;
+    /* padding-bottom: 24px; */
+  }
+
+  .currencySelector {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 62px;
+    height: 20px;
+  }
+
+  .flagIcon {
+    width: 20px;
+    height: 20px;
+    border-radius: 20px;
+  }
+
+  .currencyBullet {
+    width: 6px;
+    height: 6px;
+    background: #FFFFFF;
+    transform: rotate(45deg);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .currencyText {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    vertical-align: middle;
+    color: #FFFFFF;
+  }
+
+  .currencyNote {
+    display: none;
+  }
+
+  /* Divider Mobile */
+  .divider {
+    width: 100%;
+    height: 0;
+    border: 1px solid #E5E5E5;
+    margin: 24px 0;
+  }
+
+  /* Bottom Section Mobile */
+  .bottomSection {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  /* Mobile Toggle Button */
+  .mobileToggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    /* margin-bottom: 16px; */
+  }
+
+  .chevron {
+    transform: rotate(180deg);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .chevronOpen {
+    transform: rotate(0deg);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  /* Brand Column Mobile */
+  .brandColumn {
+    gap: 0;
+    margin-bottom: 0;
+    padding-bottom: 24px;
+  }
+
+  .brandName {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-transform: uppercase;
+    vertical-align: middle;
+    color: #FFFFFF;
+    margin: 0;
+  }
+
+  /* Hide desktop headings on mobile */
+  .brandColumn > .brandName:first-of-type {
+    display: none;
+  }
+
+  .quickLinksColumn > .sectionHeading:first-of-type {
+    display: none;
+  }
+
+  .followSection > .sectionHeading:first-of-type {
+    display: none;
+  }
+
+  /* Brand Links Mobile */
+  .brandLinks {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+    padding-left: 0;
+  }
+
+  .brandLinks.open {
+    display: flex;
+  }
+
+  /* Quick Links Mobile */
+  .quickLinksColumn {
+    gap: 0;
+    margin-bottom: 0;
+    border-top: 1px solid #E5E5E5;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .quickLinks {
+    display: none;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .quickLinks.open {
+    display: flex;
+  }
+
+  .footerLink {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+
+  /* Follow Section Mobile */
+  .followPaymentColumn {
+    gap: 0px;
+  }
+
+  .followSection {
+    gap: 0;
+    margin-bottom: 0;
+    border-top: 1px solid #E5E5E5;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  /* Hide desktop social icons on mobile */
+  .followSection > .socialIcons:first-of-type {
+    display: none;
+  }
+
+  /* Show mobile social icons wrapper */
+  .socialIconsWrapper {
+    display: none;
+  }
+
+  .socialIconsWrapper.open {
+    display: block;
+  }
+
+  .socialIcons {
+    display: flex;
+    gap: 12px;
+    width: auto;
+    height: 32px;
+  }
+
+  /* Payment Section Mobile */
+  .paymentSection {
+    gap: 16px;
+    border-top: 1px solid #E5E5E5;
+    border-bottom: 1px solid #E5E5E5;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+
+  .paymentHeading {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #FFFFFF;
+    margin: 0;
+    text-transform: none;
+  }
+
+  .acceptsText {
+    text-transform: uppercase;
+  }
+
+  .paymentMethods {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .paymentIcon {
+    width: 51px;
+    height: 30px;
+    padding: 0;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .paymentIcon img {
+    width: 51px;
+    height: 30px;
+    object-fit: contain;
+  }
+
+  /* Copyright Mobile */
+  .copyright {
+    text-align: center;
+    padding-top: 24px;
+  }
+
+  .copyright p {
+    font-family: 'Simplon Norm', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 0px;
+    color: #FFFFFF;
+    margin: 0;
+  }
+}
+
+/* 320px - scaled down from 375px reference */
+@media (max-width: 320px) {
+  .container {
+    padding: 20px 12px;
+  }
+
+  .topSection {
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  .newsletterSection {
+    gap: 6px;
+  }
+
+  .newsletterHeading {
+    font-size: 14px;
+  }
+
+  .newsletterDescription {
+    font-size: 12px;
+    line-height: 18px;
+  }
+
+  .subscribeForm {
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .emailInput {
+    width: 190px;
+    height: 42px;
+    padding: 12px 20px;
+    font-size: 14px;
+    min-width: 190px;
+    max-width: 190px;
+  }
+
+  .emailInput::placeholder {
+    font-size: 14px;
+  }
+
+  .subscribeButton {
+    width: 92px;
+    height: 42px;
+    font-size: 14px;
+  }
+
+  .contactSection {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .sectionHeading {
+    font-size: 14px;
+    margin: 0 0 12px 0;
+  }
+
+  .contactInfo {
+    gap: 6px;
+  }
+
+  .contactLink {
+    font-size: 12px;
+  }
+
+  .currencySection {
+    padding-top: 20px;
+  }
+
+  .currencySelector {
+    width: 56px;
+    height: 18px;
+  }
+
+  .flagIcon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .currencyText {
+    font-size: 12px;
+  }
+
+  .divider {
+    margin: 20px 0;
+  }
+
+  .brandColumn {
+    padding-bottom: 20px;
+  }
+
+  .brandName {
+    font-size: 14px;
+  }
+
+  .brandLinks {
+    gap: 12px;
+  }
+
+  .quickLinksColumn {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .quickLinks {
+    gap: 12px;
+  }
+
+  .footerLink {
+    font-size: 12px;
+  }
+
+  .followSection {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .socialIcons {
+    gap: 10px;
+    height: 28px;
+  }
+
+  .paymentSection {
+    gap: 12px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .paymentHeading {
+    font-size: 12px;
+  }
+
+  .paymentMethods {
+    gap: 6px;
+  }
+
+  .paymentIcon {
+    width: 45px;
+    height: 26px;
+  }
+
+  .paymentIcon img {
+    width: 45px;
+    height: 26px;
+  }
+
+  .copyright {
+    padding-top: 20px;
+  }
+
+  .copyright p {
+    font-size: 12px;
+  }
+}
+
+/* 321px-425px - apply 480px styles (no overrides needed, 480px breakpoint already covers this range) */
+

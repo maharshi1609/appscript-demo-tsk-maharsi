@@ -1,0 +1,752 @@
+.filterSidebar {
+  width: 300px;
+  /* padding-right: 32px; */
+  flex-shrink: 0;
+}
+
+.filterSection {
+  margin-bottom: 24px;
+  border-bottom: 1px solid #E5E5E5;
+  padding-bottom: 24px;
+}
+
+.filterSection:last-child {
+  margin-bottom: 0;
+}
+
+.filterHeader {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.filterHeaderContent {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+.filterHeaderLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+}
+
+.filterHeaderTitle {
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #252020;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.filterHeaderSelected {
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #252020;
+  text-align: left;
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.filterHeaderLeft .filterHeaderSelected {
+  margin-top: 0;
+}
+
+.filterHeader:hover .filterHeaderTitle,
+.filterHeader:hover .filterHeaderSelected {
+  color: #0066FF;
+}
+
+.chevron {
+  transform: rotate(180deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.chevronOpen {
+  transform: rotate(0deg);
+  transition: transform 0.2s ease;
+  flex-shrink: 0;
+}
+
+.filterOptions {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.idealForOptions {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+}
+
+.idealForOptions .filterOptions {
+  margin-top: 0;
+  gap: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.idealForOptions .filterCheckbox {
+  margin-bottom: 0;
+}
+
+.unselectAll {
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  text-decoration: underline;
+  text-decoration-style: solid;
+  color: #BFC8CD;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  width: auto;
+}
+
+.unselectAll:hover {
+  color: #252020;
+}
+
+.filterCheckbox,
+.filterRadio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  user-select: none;
+}
+
+.filterCheckbox > span,
+.filterRadio > span {
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #252020;
+}
+
+.idealForOptions .filterCheckbox > span {
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #252020;
+  text-transform: none;
+}
+
+.customizableLabel {
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  text-transform: uppercase;
+  color: #252020;
+}
+
+.filterCheckbox .filterHeaderTitle {
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 100%;
+  letter-spacing: 0px;
+  color: #252020;
+  text-transform: uppercase;
+}
+
+.filterCheckbox input[type="checkbox"],
+.filterRadio input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+  accent-color: #252020;
+}
+
+.filterCheckbox:hover > span,
+.filterRadio:hover > span {
+  color: #0066FF;
+}
+
+.colorOptions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.colorSwatch {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  padding: 0;
+}
+
+.colorSwatch:hover {
+  transform: scale(1.1);
+  border-color: #252020;
+}
+
+.colorSwatch:focus {
+  outline: 2px solid #0066FF;
+  outline-offset: 2px;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .filterSidebar {
+    width: 240px;
+    padding-right: 24px;
+  }
+}
+
+.mobileHeader {
+  display: none;
+}
+
+.mobileCloseButton {
+  display: none;
+}
+
+/* Tablet (768px) - Side panel with backdrop blur */
+@media (min-width: 481px) and (max-width: 768px) {
+  .filterSidebar {
+    width: 380px;
+    padding-right: 0;
+    margin-bottom: 0;
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    background: #FFFFFF;
+    z-index: 1000;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .filterSidebar.mobileOpen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-height: 100vh;
+    transform: translateX(0);
+  }
+  
+  .mobileHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #E5E5E5;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  
+  .mobileHeaderTitle {
+    font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 120%;
+    color: #252020;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .mobileCloseButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    line-height: 1;
+    color: #252020;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+  }
+  
+  .mobileCloseButton:hover {
+    background-color: #F5F5F5;
+  }
+  
+  .filterSection {
+    margin-bottom: 0;
+    border-bottom: 1px solid #E5E5E5;
+    padding: 24px 24px;
+  }
+  
+  .filterSection:last-child {
+    padding-bottom: 32px;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+  
+  .filterHeader {
+    padding: 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .filterHeaderContent {
+    width: 100%;
+    align-items: center;
+  }
+  
+  .filterHeaderLeft {
+    gap: 8px;
+  }
+  
+  .filterHeaderTitle {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: 0.5px;
+  }
+  
+  .filterHeaderSelected {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 120%;
+    color: #666666;
+  }
+  
+  .chevron,
+  .chevronOpen {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+  }
+  
+  .filterOptions {
+    margin-top: 20px;
+    gap: 16px;
+  }
+  
+  .idealForOptions {
+    margin-top: 20px;
+    gap: 20px;
+  }
+  
+  .idealForOptions .filterOptions {
+    gap: 20px;
+  }
+  
+  .unselectAll {
+    font-size: 14px;
+    line-height: 140%;
+    padding: 8px 0;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .filterCheckbox,
+  .filterRadio {
+    gap: 12px;
+    padding: 8px 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .filterCheckbox > span,
+  .filterRadio > span {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 140%;
+    color: #252020;
+  }
+  
+  .idealForOptions .filterCheckbox > span {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 140%;
+  }
+  
+  .customizableLabel {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 140%;
+    letter-spacing: 0.5px;
+  }
+  
+  .filterCheckbox input[type="checkbox"],
+  .filterRadio input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+}
+
+/* Mobile (max-width: 480px) - Full page overlay */
+@media (max-width: 480px) {
+  .filterSidebar {
+    width: 100%;
+    padding-right: 0;
+    margin-bottom: 0;
+    display: none; /* Hide on mobile, can be toggled with a button */
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: #FFFFFF;
+    z-index: 1000;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .filterSidebar.mobileOpen {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-height: 100vh;
+  }
+  
+  .mobileHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    border-bottom: 1px solid #E5E5E5;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+  
+  .mobileHeaderTitle {
+    font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 120%;
+    color: #252020;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .mobileCloseButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    color: #252020;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+  }
+  
+  .mobileCloseButton:active {
+    background-color: #F5F5F5;
+  }
+  
+  /* Content wrapper for proper padding */
+  .filterSidebar.mobileOpen > .filterSection:first-of-type {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  
+  .filterSection {
+    margin-bottom: 0;
+    border-bottom: 1px solid #E5E5E5;
+    padding: 20px 20px 24px 20px;
+  }
+  
+  .filterSection:last-child {
+    padding-bottom: 32px;
+    margin-bottom: 0;
+    border-bottom: none;
+  }
+  
+  .filterHeader {
+    padding: 0;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .filterHeaderContent {
+    width: 100%;
+    align-items: center;
+  }
+  
+  .filterHeaderLeft {
+    gap: 6px;
+  }
+  
+  .filterHeaderTitle {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 120%;
+    letter-spacing: 0.5px;
+  }
+  
+  .filterHeaderSelected {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 120%;
+    color: #666666;
+  }
+  
+  .chevron,
+  .chevronOpen {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+  }
+  
+  .filterOptions {
+    margin-top: 20px;
+    gap: 16px;
+  }
+  
+  .idealForOptions {
+    margin-top: 20px;
+    gap: 20px;
+  }
+  
+  .idealForOptions .filterOptions {
+    gap: 20px;
+  }
+  
+  .unselectAll {
+    font-size: 14px;
+    line-height: 140%;
+    padding: 8px 0;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .filterCheckbox,
+  .filterRadio {
+    gap: 12px;
+    padding: 8px 0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  
+  .filterCheckbox > span,
+  .filterRadio > span {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 140%;
+    color: #252020;
+  }
+  
+  .idealForOptions .filterCheckbox > span {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 140%;
+  }
+  
+  .customizableLabel {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 140%;
+    letter-spacing: 0.5px;
+  }
+  
+  .filterCheckbox input[type="checkbox"],
+  .filterRadio input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  
+  /* Improve touch targets */
+  .filterHeader {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  
+  .filterCheckbox,
+  .filterRadio {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  
+  .unselectAll {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  
+  /* Smooth scrolling */
+  .filterSidebar {
+    scroll-behavior: smooth;
+  }
+}
+
+/* 320px - scaled down from 375px reference */
+@media (max-width: 320px) {
+  .mobileHeader {
+    padding: 12px 16px;
+  }
+
+  .mobileHeaderTitle {
+    font-size: 16px;
+  }
+
+  .mobileCloseButton {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    font-size: 24px;
+  }
+
+  .filterSection {
+    padding: 16px 16px 20px 16px;
+  }
+
+  .filterSection:last-child {
+    padding-bottom: 28px;
+  }
+
+  .filterHeader {
+    min-height: 44px;
+  }
+
+  .filterHeaderLeft {
+    gap: 5px;
+  }
+
+  .filterHeaderTitle {
+    font-size: 14px;
+  }
+
+  .filterHeaderSelected {
+    font-size: 12px;
+  }
+
+  .chevron,
+  .chevronOpen {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+  }
+
+  .filterOptions {
+    margin-top: 16px;
+    gap: 12px;
+  }
+
+  .idealForOptions {
+    margin-top: 16px;
+    gap: 16px;
+  }
+
+  .idealForOptions .filterOptions {
+    gap: 16px;
+  }
+
+  .unselectAll {
+    font-size: 12px;
+    padding: 6px 0;
+    min-height: 36px;
+  }
+
+  .filterCheckbox,
+  .filterRadio {
+    gap: 10px;
+    padding: 6px 0;
+    min-height: 40px;
+  }
+
+  .filterCheckbox > span,
+  .filterRadio > span {
+    font-size: 14px;
+  }
+
+  .idealForOptions .filterCheckbox > span {
+    font-size: 14px;
+  }
+
+  .customizableLabel {
+    font-size: 14px;
+  }
+
+  .filterCheckbox input[type="checkbox"],
+  .filterRadio input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+  }
+}
+
+/* 321px-425px - apply 768px styles (no overrides needed, 768px breakpoint already covers this range) */

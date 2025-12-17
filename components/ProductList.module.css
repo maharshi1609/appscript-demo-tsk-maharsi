@@ -1,0 +1,95 @@
+.productList {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 16px;
+  row-gap: 32px;
+  width: 100%;
+}
+
+.productList.filterHidden {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.emptyState {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  font-family: 'Simplon Norm', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 18px;
+  color: #6B6B6B;
+}
+
+/* Responsive Styles */
+@media (max-width: 1024px) {
+  .productList {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 24px;
+    row-gap: 32px;
+  }
+  
+  .productList.filterHidden {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet (768px) - Optimized grid layout */
+@media (min-width: 481px) and (max-width: 768px) {
+  .productList {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 20px;
+    row-gap: 28px;
+  }
+  
+  .productList.filterHidden {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 16px;
+    row-gap: 24px;
+  }
+}
+
+/* Mobile (max-width: 480px) */
+@media (max-width: 480px) {
+  .productList {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 24px;
+    row-gap: 32px;
+  }
+  
+  .productList.filterHidden {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile screens only - 2 products per row with specific spacing */
+@media (max-width: 640px) {
+  .productList {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 8px;
+    row-gap: 16px;
+  }
+  
+  .productList.filterHidden {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+}
+
+/* 320px - scaled down from 375px reference */
+@media (max-width: 320px) {
+  .productList {
+    column-gap: 6px;
+    row-gap: 12px;
+  }
+  
+  .productList.filterHidden {
+    column-gap: 12px;
+    row-gap: 6px;
+  }
+}
+
+/* 321px-425px - apply 640px styles (no overrides needed, 640px breakpoint already covers this range) */
+
+
+
+
